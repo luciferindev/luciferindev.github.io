@@ -343,3 +343,34 @@ footer {
     color: var(--dim);
     margin-right: auto;
 }
+
+
+/* =========================
+   DER/32
+   ========================= */
+
+.der {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+}
+
+.der img {
+    flex: none;
+    border-radius: 50%;
+}
+
+.der p + p {
+    margin-top: 0.7em;
+}
+
+code {
+    font-family: var(--mono);
+    color: var(--accent2);
+}
+
+@media (max-width: 600px) {
+    .der {
+        flex-direction: column;
+    }
+}

@@ -18,15 +18,17 @@
     <h1>de0xium<span class="at">@</span>Mage69</h1>
     <hr>
     <dl class="fetch">
-        <dt>host</dt><dd>ThinkPad T440s</dd>
-        <dt>os</dt><dd>Alpine Linux (musl, OpenRC, doas)</dd>
-        <dt>wm</dt><dd>sxwm (suckless dwm, basically)</dd>
-        <dt>shell</dt><dd>fish in kitty</dd>
+        <dt>host</dt><dd>mage (homelab)</dd>
+        <dt>os</dt><dd>Arch Linux x86_64</dd>
+        <dt>wm</dt><dd>Niri (built from source)</dd>
+        <dt>gpu</dt><dd>NVIDIA Quadro 400</dd>
+        <dt>memory</dt><dd>20GB DDR4</dd>
         <dt>role</dt><dd>hardware person · homelab enjoyer · alpine linux lover</dd>
     </dl>
     <nav aria-label="Sections">
         [<a href="#social">social</a>]
         [<a href="#about">about</a>]
+        [<a href="#der32">der/32</a>]
         [<a href="#osint">osint</a>]
         [<a href="#research">research</a>]
         [<a href="#systems">systems</a>]
@@ -51,7 +53,21 @@
         <h2>DESCRIPTION</h2>
         <p>I wrote Krucified to run DNS, network and breach checks from one Python menu. When I built GHOSTRECON, I wanted to be able to close my terminal, come back to a finding and follow it further. I use Alpine Linux on a ThinkPad T440s.</p>
         <h2>SEE ALSO</h2>
-        <p><a href="#osint">osint(7)</a>, <a href="#research">research(7)</a>, <a href="#systems">systems(7)</a></p>
+        <p><a href="#der32">der32(8)</a>, <a href="#osint">osint(7)</a>, <a href="#research">research(7)</a>, <a href="#systems">systems(7)</a></p>
+    </div>
+</section>
+
+<section id="der32">
+    <p class="prompt"><span class="host">de0xium</span> :: <span class="path">~/der-32</span> » cat README</p>
+    <h2>DER/32</h2>
+    <div class="der">
+        <img src="apple-touch-icon.png" alt="DER/32 logo: Genesis the tortoise in a bowler hat" width="96" height="96">
+        <div>
+            <p>DER/32 ("Derivative 32") is my BSD Unix for amd64, derived from NetBSD 10. It has its own release engineering, kernel configuration and system identity: <code>uname -s</code> says <code>DER32</code>. The NetBSD base is kept as a patch series on a pinned upstream commit.</p>
+            <p>There's no GNU code in the userland. It uses BSD init and rc.d, ships <code>ee</code> as the default editor, and fails the build if GNU code turns up anywhere outside the toolchain. Packages come from upkg, my package manager written in C, with signed indexes, SHA-256 verified packages, dependency resolution and crash-safe transactions on SQLite. The installer handles GPT, boots on both BIOS and UEFI, and can add XFCE or LXQt.</p>
+            <p>The mascot is Genesis, a tortoise in a bowler hat: slow, steady, and carrying its house on its back.</p>
+            <p class="link">→ <a href="https://github.com/luciferindev/der-32">github.com/luciferindev/der-32</a> · <a href="https://luciferindev.github.io/der-32/">project site &amp; in-browser demo</a></p>
+        </div>
     </div>
 </section>
 
