@@ -4,60 +4,163 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="de0xium's portfolio of OSINT software, security research, Linux systems and protocol development.">
-<title>de0xium — Security &amp; systems</title>
+<meta name="theme-color" content="#0b0b0b">
+<title>de0xium</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <main class="container">
+
 <header>
+    <p class="prompt"><span class="host">de0xium</span> :: <span class="path">~</span> » fetch</p>
+    <h1>de0xium<span class="at">@</span>thinkpad</h1>
+    <hr>
+    <dl class="fetch">
+        <dt>host</dt><dd>ThinkPad T440s</dd>
+        <dt>os</dt><dd>Alpine Linux (musl, OpenRC, doas)</dd>
+        <dt>wm</dt><dd>sxwm (suckless dwm, basically)</dd>
+        <dt>shell</dt><dd>fish in kitty</dd>
+        <dt>role</dt><dd>hardware person · homelab enjoyer · alpine linux lover</dd>
+    </dl>
+    <nav aria-label="Sections">
+        [<a href="#about">about</a>]
+        [<a href="#osint">osint</a>]
+        [<a href="#research">research</a>]
+        [<a href="#systems">systems</a>]
+        [<a href="#hardware">hardware</a>]
+    </nav>
+</header>
 
-        <div class="identity">
-            <h1>de0xium</h1>
+<section id="about">
+    <p class="prompt"><span class="host">de0xium</span> :: <span class="path">~</span> » man de0xium</p>
+    <div class="man">
+        <h2>NAME</h2>
+        <p>de0xium — security tools, systems tinkering, homelab</p>
+        <h2>DESCRIPTION</h2>
+        <p>I wrote Krucified to run DNS, network and breach checks from one Python menu. When I built GHOSTRECON, I wanted to be able to close my terminal, come back to a finding and follow it further. I use Alpine Linux on a ThinkPad T440s.</p>
+        <h2>SEE ALSO</h2>
+        <p><a href="#osint">osint(7)</a>, <a href="#research">research(7)</a>, <a href="#systems">systems(7)</a></p>
+    </div>
+</section>
+
+<section id="osint">
+    <p class="prompt"><span class="host">de0xium</span> :: <span class="path">~/osint</span> » ls -lt</p>
+    <h2>OSINT engineering</h2>
+    <p class="note">Dated by when I shared the build or recorded the session. All times are Mountain Time.</p>
+
+    <article>
+        <h3>GHOSTRECON v1.0</h3>
+        <time datetime="2026-11-23T15:18:00-07:00">2026-11-23 15:18</time>
+        <p>I wrote GHOSTRECON as a 796-line Python command-line tool. I split it into 12 modules covering usernames, email addresses, domains, IPs, phone numbers, file metadata, certificates, social platforms, Wayback history, breach records, GitHub and search queries.</p>
+        <p>I used asynchronous HTTP requests so independent lookups could run while earlier requests were waiting for a response. I cached results in SQLite so I could revisit a lead without repeating the lookup. I added plain text for reading in the terminal, CSV for comparing rows and JSON for feeding results into another program.</p>
+    </article>
+
+    <article>
+        <h3>Krucified</h3>
+        <time datetime="2026-10-13T18:21:00-06:00">2026-10-13 18:21</time>
+        <p>I built Krucified around 41 menu options backed by 34 Python modules. When I investigate a domain, I can check its DNS records over DNS or HTTPS, look up the ASN associated with an IP address, inspect a certificate and check the Wayback Machine for older versions of the site. I also included CIDR calculations, JWT inspection and a concurrent socket scanner covering 17 ports.</p>
+        <p>For password exposure checks, I send Have I Been Pwned a hash prefix. For email breach searches, I use its authenticated endpoint. The archive I shared contained 35 Python files, all of which passed a syntax check at 6:46 PM.</p>
+    </article>
+
+    <article>
+        <h3>k0rx</h3>
+        <time datetime="2026-10-11T17:30:00-06:00">2026-10-11 17:30</time>
+        <p>I built k0rx in Python for breach-intelligence lookups. It was an earlier project of mine in the same area as Krucified’s breach-checking modules.</p>
+    </article>
+
+    <article>
+        <h3>sn0int on Arch Linux</h3>
+        <time datetime="2026-10-10T23:26:00-06:00">2026-10-10 23:26</time>
+        <p>I ran sn0int on mage, my x86_64 Arch Linux machine. That night I also tracked down a problem writing a BlackArch installer. I checked the kernel log and found USB resets and write errors on the destination device.</p>
+    </article>
+</section>
+
+<section id="research">
+    <p class="prompt"><span class="host">de0xium</span> :: <span class="path">~/research</span> » ls -lt</p>
+    <h2>Security &amp; protocol research</h2>
+
+    <article>
+        <h3>Jelly movement systems</h3>
+        <time datetime="2026-12-05">2026-12-05</time>
+        <p>I develop Jelly with friends. I wrote ElytraBounce.java to coordinate movement, rotation and equipment state while the module is running. I added Baritone integration so the module can account for pathfinding, and I handle server position corrections while movement is in progress. As a team, we also got fake flight working against GrimAC.</p>
+        <p class="link">→ <a href="https://jellyclient.cc">jellyclient.cc</a></p>
+    </article>
+
+    <article>
+        <h3>Threadium and Folia</h3>
+        <time datetime="2026-11">2026-11</time>
+        <p>In Threadium I worked on passive diagnostics for Minecraft. I wanted to know whether anything visible to a client changed as entities crossed Folia region boundaries. I laid out what I would need to record, including timestamps, transitions and entity observations. I left coordinate exposure as an open research question.</p>
+        <p class="link">→ <a href="https://github.com/luciferindev/Threadium">github.com/luciferindev/Threadium</a></p>
+    </article>
+
+    <article>
+        <h3>WISEBREAK</h3>
+        <time datetime="2026-11">2026-11</time>
+        <p>I designed WISEBREAK as a read-only terminal interface for examining a Knox-managed Wisephone II from Arch Linux. I specified four jobs for it: enumerate USB devices, inspect firmware offline, look up public CVEs and record the management policies I could observe on the phone.</p>
+    </article>
+
+    <article>
+        <h3>iOS code signing</h3>
+        <time datetime="2026-10-18">2026-10-18</time>
+        <p>I used TrollRestore and TrollStore on my seventh-generation iPod touch running iOS 15.8.8. I studied the CoreTrust issue tracked as CVE-2023-41991 alongside that work and explored the rootless environment with Dopamine, Sileo and Filza.</p>
+    </article>
+
+    <article>
+        <h3>BusinessPlus authentication review</h3>
+        <time datetime="2026-09-10T16:00:00-06:00">2026-09-10 16:00</time>
+        <p>I examined a BusinessPlus login flow built with ASP.NET Web Forms. I recorded how the public page used __VIEWSTATE and __EVENTVALIDATION and reported a potential authentication concern. My observations covered the client side. I left server-side impact unconfirmed.</p>
+    </article>
+
+    <article>
+        <h3>Firmware and CVE analysis</h3>
+        <time datetime="2026-09-03">2026-09-03</time>
+        <p>My ThinkPad firmware research took me into Intel ME and CSME, AMT, the HAP setting, coreboot and Libreboot. I also worked on CVE briefs for a security forum, focusing each writeup on the affected component and the impact described in the advisory.</p>
+    </article>
+</section>
+
+<section id="systems">
+    <p class="prompt"><span class="host">de0xium</span> :: <span class="path">~</span> » cat /etc/os-history</p>
+    <h2>Linux, BSD &amp; Hurd</h2>
+    <p>I run Alpine with musl, OpenRC, doas, X11, sxwm, kitty and fish. I built Niri from source, ran Artix with both OpenRC and runit, and repurposed a ThinkPad T440s as a Minecraft proxy.</p>
+    <h3>linux</h3>
+    <ul class="tags">
+        <li>Alpine Linux</li><li>Arch Linux</li><li>Archcraft</li><li>Artix Linux</li><li>Bedrock Linux</li><li>BlackArch</li><li>CachyOS</li><li>Calculate Linux</li><li>Debian</li><li>Fedora</li><li>Gentoo</li><li>GNU Guix System</li><li>Kali Linux</li><li>Linux From Scratch</li><li>Linux Mint</li><li>NixOS</li><li>Parrot OS</li><li>Pentoo</li><li>Red Hat</li><li>Source Mage</li><li>Tiny Core Linux</li><li>Void Linux</li>
+    </ul>
+    <h3>other</h3>
+    <ul class="tags">
+        <li>FreeBSD</li><li>GhostBSD</li><li>Arch Hurd</li><li>Qubes OS</li>
+    </ul>
+</section>
+
+<section id="hardware">
+    <p class="prompt"><span class="host">de0xium</span> :: <span class="path">~</span> » hwinfo</p>
+    <h2>hardware</h2>
+    <div class="hw">
+        <div>
+            <h3># laptop</h3>
+            <ul>
+                <li>ThinkPad T440s</li>
+                <li>Alpine Linux</li>
+                <li>sxwm</li>
+            </ul>
         </div>
-
-        <br>
-
-        <p class="subtitle">
-            Hardware person · homelab enjoyer · alpine linux lover
-        </p>
-    <nav aria-label="Portfolio"><a href="#osint">OSINT</a><a href="#research">Research</a><a href="#systems">Systems</a></nav></header>
-    
-    <section class="about"><p class="lead">I’m de0xium. I build the tools I want on my own machine. I wrote Krucified to run DNS, network and breach checks from one Python menu. When I built GHOSTRECON, I wanted to be able to close my terminal, come back to a finding and follow it further. I use Alpine Linux on a ThinkPad T440s.</p></section>
-<section id="osint"><h2>OSINT engineering</h2><p>I’ve dated these entries by when I shared the build or recorded the session. All times are Mountain Time.</p>
-<article><time datetime="2026-11-23T15:18:00-07:00">Nov 23, 2026 · 3:18 PM</time><div><h3>GHOSTRECON v1.0</h3><p>I wrote GHOSTRECON as a 796-line Python command-line tool. I split it into 12 modules covering usernames, email addresses, domains, IPs, phone numbers, file metadata, certificates, social platforms, Wayback history, breach records, GitHub and search queries.</p><p>I used asynchronous HTTP requests so independent lookups could run while earlier requests were waiting for a response. I cached results in SQLite so I could revisit a lead without repeating the lookup. I added plain text for reading in the terminal, CSV for comparing rows and JSON for feeding results into another program.</p></div></article>
-<article><time datetime="2026-10-13T18:21:00-06:00">Oct 13, 2026 · 6:21 PM</time><div><h3>Krucified</h3><p>I built Krucified around 41 menu options backed by 34 Python modules. When I investigate a domain, I can check its DNS records over DNS or HTTPS, look up the ASN associated with an IP address, inspect a certificate and check the Wayback Machine for older versions of the site. I also included CIDR calculations, JWT inspection and a concurrent socket scanner covering 17 ports.</p><p>For password exposure checks, I send Have I Been Pwned a hash prefix. For email breach searches, I use its authenticated endpoint. The archive I shared contained 35 Python files, all of which passed a syntax check at 6:46 PM.</p></div></article>
-<article><time datetime="2026-10-11T17:30:00-06:00">Oct 11, 2026 · 5:30 PM</time><div><h3>k0rx</h3><p>I built k0rx in Python for breach-intelligence lookups. It was an earlier project of mine in the same area as Krucified’s breach-checking modules.</p></div></article>
-<article><time datetime="2026-10-10T23:26:00-06:00">Oct 10, 2026 · 11:26 PM</time><div><h3>sn0int on Arch Linux</h3><p>I ran sn0int on mage, my x86_64 Arch Linux machine. That night I also tracked down a problem writing a BlackArch installer. I checked the kernel log and found USB resets and write errors on the destination device.</p></div></article></section>
-<section id="research"><h2>Security &amp; protocol research</h2>
-<article><time datetime="2026-12-05">Dec 5, 2026</time><div><h3>Jelly movement systems</h3><p>I develop Jelly with friends. I wrote ElytraBounce.java to coordinate movement, rotation and equipment state while the module is running. I added Baritone integration so the module can account for pathfinding, and I handle server position corrections while movement is in progress. As a team, we also got fake flight working against GrimAC.</p><a href="https://jellyclient.cc">Jelly project</a></div></article>
-<article><time datetime="2026-11">Nov 2026</time><div><h3>Threadium and Folia</h3><p>In Threadium I worked on passive diagnostics for Minecraft. I wanted to know whether anything visible to a client changed as entities crossed Folia region boundaries. I laid out what I would need to record, including timestamps, transitions and entity observations. I left coordinate exposure as an open research question.</p><a href="https://github.com/luciferindev/Threadium">Threadium source</a></div></article>
-<article><time datetime="2026-11">Nov 2026</time><div><h3>WISEBREAK</h3><p>I designed WISEBREAK as a read-only terminal interface for examining a Knox-managed Wisephone II from Arch Linux. I specified four jobs for it: enumerate USB devices, inspect firmware offline, look up public CVEs and record the management policies I could observe on the phone.</p></div></article>
-<article><time datetime="2026-10-18">Oct 18, 2026</time><div><h3>iOS code signing</h3><p>I used TrollRestore and TrollStore on my seventh-generation iPod touch running iOS 15.8.8. I studied the CoreTrust issue tracked as CVE-2023-41991 alongside that work and explored the rootless environment with Dopamine, Sileo and Filza.</p></div></article>
-<article><time datetime="2026-09-10T16:00:00-06:00">Sep 10, 2026 · 4 PM</time><div><h3>BusinessPlus authentication review</h3><p>I examined a BusinessPlus login flow built with ASP.NET Web Forms. I recorded how the public page used __VIEWSTATE and __EVENTVALIDATION and reported a potential authentication concern. My observations covered the client side. I left server-side impact unconfirmed.</p></div></article>
-<article><time datetime="2026-09-03">Sep 3, 2026</time><div><h3>Firmware and CVE analysis</h3><p>My ThinkPad firmware research took me into Intel ME and CSME, AMT, the HAP setting, coreboot and Libreboot. I also worked on CVE briefs for a security forum, focusing each writeup on the affected component and the impact described in the advisory.</p></div></article></section>
-<section id="systems"><h2>Linux, BSD &amp; Hurd</h2><p>I run Alpine with musl, OpenRC, doas, X11, sxwm, kitty and fish. I built Niri from source, ran Artix with both OpenRC and runit, and repurposed a ThinkPad T440s as a Minecraft proxy.</p>
-<dl><dt>Linux distributions I’ve used</dt><dd>Alpine Linux, Arch Linux, Archcraft, Artix Linux, Bedrock Linux, BlackArch, CachyOS, Calculate Linux, Debian, Fedora, Gentoo, GNU Guix System, Kali Linux, Linux From Scratch (LFS), Linux Mint, NixOS, Parrot OS, Pentoo, Red Hat, Source Mage GNU/Linux, Tiny Core Linux and Void Linux.</dd>
-<dt>Other operating systems I’ve used</dt><dd>FreeBSD, GhostBSD, Arch Hurd and Qubes OS.</dd></dl></section>
-<section>
-
-        <div class="section-title">
-            what hardware am i running
+        <div>
+            <h3># homelab</h3>
+            <ul>
+                <li>20GB DDR4 RAM</li>
+                <li>NVIDIA Quadro 400</li>
+                <li>Arch Linux</li>
+                <li>Niri</li>
+            </ul>
         </div>
+    </div>
+</section>
 
-            <p>
-                ThinkPad T440s<br>
-                Distro: Alpine Linux<br>
-                SXWM *suckless dwm basically<br><br>
+<footer>
+    <p class="prompt"><span class="host">de0xium</span> :: <span class="path">~</span> » <span class="cursor">_</span></p>
+    <p>© 2026 de0xium · no trackers, no frameworks, just html + css</p>
+</footer>
 
-                Homelab<br>
-                20GB DDR4 RAM<br>
-                NVIDIA Quadro 400<br>
-                Arch Linux<br>
-                Niri
-            </p>
-
-    </section>
-
-
-    </main>
-</body></html>
+</main>
+</body>
+</html>
