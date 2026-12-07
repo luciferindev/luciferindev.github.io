@@ -1,0 +1,252 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html,
+body {
+    background: #000;
+    color: #fff;
+}
+
+body {
+    min-height: 100vh;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+    background: #fff;
+    color: #000;
+}
+
+
+/* =========================
+   LAYOUT
+   ========================= */
+
+.container {
+    width: 1200px;
+    max-width: calc(100% - 80px);
+    margin: 0 auto;
+    padding: 60px 0 70px;
+}
+
+
+/* =========================
+   HEADER
+   ========================= */
+
+header {
+    margin-bottom: 50px;
+}
+
+.identity {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 15px;
+}
+
+
+.identity strong {
+    font-size: 32px;
+}
+
+
+/* =========================
+   ABOUT
+   ========================= */
+
+.about {
+    width: 700px;
+    max-width: 100%;
+    margin-bottom: 42px;
+}
+
+.about p {
+    margin-bottom: 18px;
+}
+
+.about p:last-child {
+    margin-bottom: 0;
+}
+
+.about p:first-child {
+    font-weight: bold;
+}
+
+
+/* =========================
+   ASCII
+   ========================= */
+
+.ascii {
+    margin-top: 28px;
+    font-family: "Courier New", monospace;
+    font-size: 15px;
+}
+
+
+/* =========================
+   SECTIONS
+   ========================= */
+
+section {
+    margin-top: 50px;
+}
+
+.section-title {
+    margin-bottom: 12px;
+    font-weight: bold;
+}
+
+
+/* =========================
+   LINKS
+   ========================= */
+
+.links {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.links a {
+    display: flex;
+    align-items: baseline;
+    gap: 15px;
+    padding: 3px 0;
+    color: #fff;
+    text-decoration: none;
+}
+
+.links a:hover {
+    text-decoration: underline;
+}
+
+.link-name {
+    width: 80px;
+    font-weight: bold;
+}
+
+.link-description {
+    font-size: 14px;
+}
+
+.arrow {
+    display: none;
+}
+
+
+/* =========================
+   STATUS
+   ========================= */
+
+.status-box {
+    font-size: 14px;
+}
+
+.status-dot {
+    display: none;
+}
+
+
+/* =========================
+   FOOTER
+   ========================= */
+
+footer {
+    width: 700px;
+    max-width: 100%;
+    margin-top: 60px;
+    font-size: 12px;
+}
+
+footer .prompt {
+    display: none;
+}
+
+.copyright {
+    margin-top: 5px;
+}
+
+
+/* =========================
+   MOBILE
+   ========================= */
+
+@media (max-width: 800px) {
+
+    .container {
+        max-width: calc(100% - 40px);
+        padding-top: 40px;
+    }
+
+    .about,
+    footer {
+        width: 100%;
+    }
+}
+
+
+/* =========================
+   PORTFOLIO
+   ========================= */
+
+a {
+    color: inherit;
+}
+
+nav {
+    display: flex;
+    gap: 18px;
+    margin-top: 16px;
+}
+
+h1 {
+    font-size: 32px;
+}
+
+h2 {
+    font-size: 20px;
+}
+
+h3 {
+    font-size: 16px;
+}
+
+article {
+    max-width: 700px;
+    margin: 22px 0;
+}
+
+article p + p,
+dt {
+    margin-top: .65em;
+}
+
+time {
+    font: 12px monospace;
+}
+
+dt {
+    font-weight: bold;
+}
+
+dd,
+.lead {
+    max-width: 700px;
+}
+
+a:focus-visible {
+    outline: 2px solid white;
+}
+
+footer {
+    margin: auto;
+    width: min(100% - 40px,1200px);
+}
