@@ -23,7 +23,27 @@ html {
     color: var(--fg);
 }
 
+/* blurred wallpaper: fixed layer behind everything, oversized so the blur has no soft edges */
+body::before {
+    content: "";
+    position: fixed;
+    inset: -40px;
+    z-index: -2;
+    background: url("bg.jpg") center / cover no-repeat;
+    filter: blur(8px);
+}
+
+/* dark wash on top of the photo so text stays readable */
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background: rgba(8, 8, 10, 0.35);
+}
+
 body {
+    position: relative;
     min-height: 100vh;
     font-family: var(--mono);
     font-size: 14px;
