@@ -37,7 +37,7 @@
       "discord  loai"
     ],
     "anatomy-of-conviction.txt": [
-      "an ongoing piece on jazz, individuality and nature.",
+      "an ongoing piece on freedom, jazz, individuality and nature.",
       "open it with: open anatomy-of-conviction.txt"
     ]
   };
