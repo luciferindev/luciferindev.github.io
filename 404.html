@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#7aa2f7">
+<title>404 — de0xium</title>
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<main class="container notfound">
+
+<p class="prompt"><span class="host">de0xium</span> :: <span class="path">~</span> » <span id="cmd">./whatever</span></p>
+<pre class="err">fish: Unknown command: <span id="what">./whatever</span>
+<span id="line">./whatever</span>
+<span id="caret">^~~~~~~~~</span></pre>
+
+<p class="prompt"><span class="host">de0xium</span> :: <span class="path">~</span> » echo $status</p>
+<p class="code404">404</p>
+
+<p class="prompt"><span class="host">de0xium</span> :: <span class="path">~</span> » <a href="/">cd ~</a><span class="cursor">_</span></p>
+
+</main>
+<script>
+  // show the path the visitor actually asked for (textContent, so nothing in the URL is ever parsed as HTML)
+  (function () {
+    var path = decodeURIComponent(location.pathname || "/").slice(0, 80);
+    var cmd = "." + path;
+    document.getElementById("cmd").textContent = cmd;
+    document.getElementById("what").textContent = cmd;
+    document.getElementById("line").textContent = cmd;
+    document.getElementById("caret").textContent = "^" + "~".repeat(Math.max(0, cmd.length - 1));
+  })();
+</script>
+<script src="/oneko.js" data-cat="/oneko.gif"></script>
+<script src="/fx.js"></script>
+</body>
+</html>

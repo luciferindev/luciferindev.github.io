@@ -386,3 +386,165 @@ code {
 .visits img {
     display: block;
 }
+
+
+/* =========================
+   POSTS
+   ========================= */
+
+.back {
+    margin-top: 4px;
+}
+
+.post {
+    border-left: 0;
+    padding-left: 0;
+    margin-top: 36px;
+}
+
+.post h1 {
+    margin-bottom: 2px;
+}
+
+.post h2 {
+    margin-top: 32px;
+}
+
+.post p {
+    margin-top: 0.9em;
+    max-width: 68ch;
+}
+
+.post blockquote {
+    margin: 14px 0 6px;
+    padding-left: 2ch;
+    border-left: 2px solid var(--accent2);
+    font-style: italic;
+}
+
+.post blockquote .note {
+    font-style: normal;
+}
+
+.post .end {
+    margin-top: 2em;
+}
+
+.posts {
+    list-style: none;
+}
+
+.posts li {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 2ch;
+    padding: 4px 0;
+    border-bottom: 1px dashed var(--line);
+}
+
+.posts .meta {
+    color: var(--dim);
+    font-size: 12px;
+}
+
+
+/* =========================
+   404
+   ========================= */
+
+.notfound {
+    padding-top: 18vh;
+}
+
+.err {
+    font-family: var(--mono);
+    color: #f7768e;
+    margin: 0 0 28px;
+    white-space: pre-wrap;
+    word-break: break-all;
+}
+
+.code404 {
+    font-size: 64px;
+    font-weight: bold;
+    color: #fff;
+    line-height: 1;
+    margin: 0 0 28px;
+}
+
+#cmd {
+    color: var(--fg);
+}
+
+
+/* =========================
+   SHELL
+   ========================= */
+
+.term {
+    background: rgba(8, 8, 10, 0.72);
+    border: 1px solid var(--line);
+    padding: 12px 14px;
+    cursor: text;
+}
+
+.sh-out {
+    max-height: 320px;
+    overflow-y: auto;
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+.sh-echo {
+    color: var(--dim);
+    margin-top: 6px;
+}
+
+.sh-echo .host {
+    color: var(--accent2);
+}
+
+.sh-echo .path {
+    color: var(--accent);
+}
+
+.sh-err {
+    color: #f7768e;
+}
+
+.sh-dim {
+    color: var(--dim);
+}
+
+.sh-dir {
+    color: var(--accent);
+}
+
+.sh-in {
+    display: flex;
+    gap: 1ch;
+    margin-top: 6px;
+    color: var(--dim);
+}
+
+.sh-in .host {
+    color: var(--accent2);
+}
+
+.sh-in .path {
+    color: var(--accent);
+}
+
+.sh-in label {
+    flex: none;
+}
+
+.sh-in input {
+    flex: 1;
+    background: transparent;
+    border: 0;
+    outline: 0;
+    color: var(--fg);
+    font: inherit;
+    caret-color: var(--accent);
+}

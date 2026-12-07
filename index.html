@@ -4,7 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="de0xium's portfolio of OSINT software, security research, Linux systems and protocol development.">
-<meta name="theme-color" content="#0b0b0b">
+<meta name="theme-color" content="#7aa2f7">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="de0xium">
+<meta property="og:title" content="de0xium">
+<meta property="og:description" content="DER/32, OSINT tooling, security research and a ThinkPad running Alpine.">
+<meta property="og:url" content="https://luciferindev.github.io/">
+<meta property="og:image" content="https://luciferindev.github.io/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="de0xium: a terminal-style homepage over a blurred snowy forest">
+<meta name="twitter:card" content="summary_large_image">
 <title>de0xium</title>
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -34,6 +44,7 @@
         [<a href="#der32">der/32</a>]
         [<a href="#osint">osint</a>]
         [<a href="#research">research</a>]
+        [<a href="#writing">writing</a>]
         [<a href="#systems">systems</a>]
         [<a href="#hardware">hardware</a>]
     </nav>
@@ -149,6 +160,14 @@
     </article>
 </section>
 
+<section id="writing">
+    <p class="prompt"><span class="host">de0xium</span> :: <span class="path">~/writing</span> » ls</p>
+    <h2>writing</h2>
+    <ul class="posts">
+        <li><a href="posts/anatomy-of-conviction.html">anatomy-of-conviction.txt</a><span class="meta">ongoing · jazz, individuality, nature</span></li>
+    </ul>
+</section>
+
 <section id="systems">
     <p class="prompt"><span class="host">de0xium</span> :: <span class="path">~</span> » cat /etc/os-history</p>
     <h2>Linux, BSD &amp; Hurd</h2>
@@ -187,6 +206,18 @@
     </div>
 </section>
 
+<section id="shell" hidden>
+    <p class="prompt"><span class="host">de0xium</span> :: <span class="path">~</span> » fish</p>
+    <h2>shell</h2>
+    <div class="term">
+        <div class="sh-out" aria-live="polite"></div>
+        <form class="sh-in" autocomplete="off">
+            <label for="sh-input"><span class="host">de0xium</span> :: <span class="path">~</span> »</label>
+            <input id="sh-input" type="text" spellcheck="false" autocapitalize="off" aria-label="shell command">
+        </form>
+    </div>
+</section>
+
 <footer>
     <p class="prompt"><span class="host">de0xium</span> :: <span class="path">~</span> » <span class="cursor">_</span></p>
     <p>© 2026 de0xium</p>
@@ -195,5 +226,6 @@
 </main>
 <script src="oneko.js" data-cat="oneko.gif"></script>
 <script src="fx.js"></script>
+<script src="shell.js"></script>
 </body>
 </html>
