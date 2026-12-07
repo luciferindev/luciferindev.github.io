@@ -374,3 +374,12 @@ code {
         flex-direction: column;
     }
 }
+
+.status .visitors {
+    display: flex;
+    align-items: center;
+}
+
+.status .visitors img {
+    display: block;
+}
