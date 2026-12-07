@@ -34,7 +34,8 @@
     "contact.txt": [
       "github   luciferindev",
       "email    loai443@protonmail.com",
-      "discord  loai"
+      "discord  loai",
+      "mc ign   de0xium"
     ],
     "anatomy-of-conviction.txt": [
       "an ongoing piece on freedom, jazz, individuality and nature.",
