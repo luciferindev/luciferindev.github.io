@@ -140,12 +140,9 @@
     }
 
     // build the bar once; only the uptime and clock text change every second
-    // (re-rendering the whole bar would reload the visitor badge and inflate the count)
     el.innerHTML =
       '<span class="seg">[de0xium]</span> ' +
       '<span class="seg dim" id="st-up"></span> ' +
-      '<span class="seg visitors"><img alt="visitor count" height="16" ' +
-      'src="https://hits.sh/luciferindev.github.io.svg?style=flat-square&amp;label=visitors&amp;color=1f2a3d&amp;labelColor=141414"></span> ' +
       '<span class="seg" id="st-clock"></span>';
     var upEl = el.querySelector("#st-up");
     var clockEl = el.querySelector("#st-clock");
