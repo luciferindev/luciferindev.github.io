@@ -155,7 +155,7 @@ hr {
 
 .fetch {
     display: grid;
-    grid-template-columns: 7ch 1fr;
+    grid-template-columns: 8ch 1fr;
     column-gap: 2ch;
 }
 
